@@ -15,4 +15,5 @@ urlpatterns = [
     
     path('modifier_livre/<int:pk>/',views.modifier_livre,name='modifier_livre'),
     
+    path('liste_categories/',views.liste_categories,name='liste_categories'),
 ]

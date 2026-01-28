@@ -88,3 +88,15 @@ def supprimer_livre(request, pk):
         'titre_page': f'Supprimer le livre: {livre.titre}'
     }
     return render(request, 'livres/supprimer_livre.html', context)
+
+
+def liste_categories(request):
+  
+    from .models import Categorie
+    categories = Categorie.objects.all()
+    context={
+        'categories': categories,
+        
+    }
+    
+    return render(request, 'livres/liste_categories.html', context)

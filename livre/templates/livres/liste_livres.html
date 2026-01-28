@@ -1,0 +1,56 @@
+{% extends 'livres/base.html' %}
+
+{% block title %}Liste des livres - Bibliothèque{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Liste de tous les livres</h2>
+    
+    {% if livres %}
+        <p>Nombre total de livres : <strong>{{ livres.count }}</strong></p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Titre</th>
+                    <th>Auteur</th>
+                    <th>ISBN</th>
+                    <th>Pages</th>
+                    <th>Disponible</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for livre in livres %}
+                <tr>
+                    <td><strong>{{ livre.titre }}</strong></td>
+                    <td>{{ livre.auteur }}</td>
+                    <td>{{ livre.isbn }}</td>
+                    <td>{{ livre.nombre_pages }}</td>
+                    <td>
+                        {% if livre.disponible %}
+                            <span style="color: green;">✓ Oui</span>
+                        {% else %}
+                            <span style="color: red;">✗ Non</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'detail_livre' livre.pk %}" class="btn btn-primary" style="padding: 0.5rem 1rem; margin-right: 0.5rem;">
+                            📖 Voir
+                        </a>
+                        <a href="{% url 'modifier_livre' livre.pk %}" class="btn btn-secondary" style="padding: 0.5rem 1rem;">
+                            ✏️ Modifier
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p style="text-align: center; padding: 2rem; color: #666;">
+            Aucun livre dans la bibliothèque. 
+            <a href="{% url 'ajouter_livre' %}">Ajoutez-en un maintenant !</a>
+        </p>
+    {% endif %}
+</div>
+{% endblock %}

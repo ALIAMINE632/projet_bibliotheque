@@ -1,0 +1,72 @@
+{% extends 'livres/base.html' %} {% block title %}{{ livre.titre }} -
+Bibliothèque{% endblock %} {% block content %}
+<div class="card">
+  <h2>{{ livre.titre }}</h2>
+
+  <div
+    style="
+      background: #f8f9fa;
+      padding: 2rem;
+      border-radius: 8px;
+      margin: 1.5rem 0;
+    "
+  >
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      "
+    >
+      <strong>Auteur :</strong>
+      <span>{{ livre.auteur }}</span>
+
+      <strong>ISBN :</strong>
+      <span>{{ livre.isbn }}</span>
+
+      <strong>Date de publication :</strong>
+      <span>{{ livre.date_publication|date:"d F Y" }}</span>
+
+      <strong>Nombre de pages :</strong>
+      <span>{{ livre.nombre_pages }} pages</span>
+
+      <strong>Disponibilité :</strong>
+      <span>
+        {% if livre.disponible %}
+        <span style="color: green; font-weight: bold">✓ Disponible</span>
+        {% else %}
+        <span style="color: red; font-weight: bold">✗ Non disponible</span>
+        {% endif %}
+      </span>
+
+      <strong>Ajouté le :</strong>
+      <span>{{ livre.date_ajout|date:"d F Y à H:i" }}</span>
+
+      <strong>Dernière modification :</strong>
+      <span>{{ livre.date_modification|date:"d F Y à H:i" }}</span>
+    </div>
+
+    {% if livre.description %}
+    <div style="margin-top: 1.5rem">
+      <strong>Description :</strong>
+      <p style="margin-top: 0.5rem; line-height: 1.8">
+        {{ livre.description }}
+      </p>
+    </div>
+    {% endif %}
+  </div>
+
+  <div style="display: flex; gap: 1rem; margin-top: 2rem">
+    <a href="{% url 'modifier_livre' livre.pk %}" class="btn btn-primary">
+      ✏️ Modifier ce livre
+    </a>
+    <a href="{% url 'supprimer_livre' livre.pk %}" class="btn btn-danger">
+      Supprimer ce livre
+    </a>
+    <a href="{% url 'liste_livres' %}" class="btn btn-secondary">
+      ← Retour à la liste
+    </a>
+  </div>
+</div>
+{% endblock %}

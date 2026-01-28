@@ -1,0 +1,48 @@
+{% extends 'livres/base.html' %}
+
+{% block title %}Supprimer {{ livre.titre }} - Bibliothèque{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="color: #dc3545;">⚠️ Confirmer la suppression</h2>
+    
+    <div style="background: #fff3cd; border-left: 4px solid #ffc107; padding: 1.5rem; margin: 1.5rem 0; border-radius: 5px;">
+        <h3 style="color: #856404; margin-bottom: 1rem;">⚠️ Attention !</h3>
+        <p style="color: #856404; font-size: 1.1rem;">
+            Êtes-vous sûr de vouloir supprimer le livre suivant ? 
+            Cette action est <strong>irréversible</strong>.
+        </p>
+    </div>
+    
+    <div style="background: #f8f9fa; padding: 2rem; border-radius: 8px; margin: 1.5rem 0;">
+        <h3 style="color: #333; margin-bottom: 1rem;">📘 Informations du livre :</h3>
+        
+        <div style="display: grid; grid-template-columns: 150px 1fr; gap: 1rem;">
+            <strong>Titre :</strong>
+            <span>{{ livre.titre }}</span>
+            
+            <strong>Auteur :</strong>
+            <span>{{ livre.auteur }}</span>
+            
+            <strong>ISBN :</strong>
+            <span>{{ livre.isbn }}</span>
+            
+            <strong>Pages :</strong>
+            <span>{{ livre.nombre_pages }} pages</span>
+        </div>
+    </div>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-danger">
+                ✅ Oui, supprimer définitivement
+            </button>
+            <a href="{% url 'detail_livre' livre.pk %}" class="btn btn-secondary">
+                ← Non, annuler et revenir
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

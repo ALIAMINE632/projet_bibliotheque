@@ -33,7 +33,7 @@ class Livre(models.Model):
         return reverse("livre_detail", kwargs={"pk": self.pk})
     
     
-
+#create Categorie model
 class Categorie(models.Model):
 
     nom=models.CharField(max_length=100,verbose_name="Nom de la categorie")

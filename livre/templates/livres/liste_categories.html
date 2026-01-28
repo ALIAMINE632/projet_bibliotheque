@@ -20,20 +20,20 @@
         <td><strong>{{ categorie.nom }}</strong></td>
         <td>{{ categorie.description }}</td>
        
-          <a
+         {% comment %}  <a
             href="{% url 'detail_livre' livre.pk %}"
             class="btn btn-primary"
             style="padding: 0.5rem 1rem; margin-right: 0.5rem"
           >
-            📖 Voir
-          </a>
-          <a
+             Voir
+          </a> {% endcomment %}
+        {% comment %}   <a
             href="{% url 'modifier_livre' livre.pk %}"
             class="btn btn-secondary"
             style="padding: 0.5rem 1rem"
           >
-            ✏️ Modifier
-          </a>
+             Modifier
+          </a> {% endcomment %}
         </td>
       </tr>
       {% endfor %}
@@ -42,7 +42,7 @@
   {% else %}
   <p style="text-align: center; padding: 2rem; color: #666">
     Aucune catégorie dans la bibliothèque.
-    <a href="{% url 'ajouter_livre' %}">Ajoutez-en un maintenant !</a>
+    <a href="{% url 'ajouter_categorie' %}">Ajoutez-en un maintenant !</a>
   </p>
   {% endif %}
 </div>

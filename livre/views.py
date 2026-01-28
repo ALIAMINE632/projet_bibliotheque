@@ -1,5 +1,5 @@
 from django.shortcuts import render , redirect, get_object_or_404
-from .models import Livre
+from .models import Livre,Categorie
 from django.contrib import messages
 
 # Create your views here.
@@ -22,6 +22,7 @@ def detail_livre(request, pk):
     return render(request, 'livres/detail_livre.html', context)
 
 def ajouter_livre(request):
+    categories = Categorie.objects.all()
     if request.method == 'POST':
         titre = request.POST.get('titre')
         auteur = request.POST.get('auteur')
@@ -30,7 +31,9 @@ def ajouter_livre(request):
         nombre_pages = request.POST.get('nombre_pages')
         description = request.POST.get('description')
         disponible = request.POST.get('disponible') == 'on'
-
+        image=request.FILES.get('image')
+ 
+ 
         livre=Livre.objects.create(
             titre=titre,
             auteur=auteur,
@@ -38,7 +41,8 @@ def ajouter_livre(request):
             date_publication=date_publication,
             nombre_pages=nombre_pages,
             description=description,
-            disponible=disponible
+            disponible=disponible,
+            image=image
         )
 
         messages.success(request, f'le livre "{livre.titre}" ajouté avec succès!')
@@ -46,10 +50,31 @@ def ajouter_livre(request):
         return redirect('liste_livres')
 
     context={
-        'titre_page':'Ajouter un nouveau livre'
+        'titre_page':'Ajouter un nouveau livre',
+        'categories': categories
     }
     
     return render(request, 'livres/ajouter_livre.html', context)
+
+def ajouter_categorie(request):
+    if request.method == 'POST':
+        nom = request.POST.get('nom')
+        description = request.POST.get('description', '')
+
+        categorie = Categorie.objects.create(
+            nom=nom,
+            description=description
+        )
+
+        messages.success(request, f'la catégorie "{categorie.nom}" ajoutée avec succès!')
+
+        return redirect('liste_categories')
+
+    context = {
+        'titre_page': 'Ajouter une nouvelle catégorie'
+    }
+
+    return render(request, 'livres/ajouter_categorie.html', context)
 
 def modifier_livre(request, pk):
     livre=get_object_or_404(Livre, pk=pk)
